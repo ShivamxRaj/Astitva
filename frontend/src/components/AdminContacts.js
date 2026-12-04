@@ -124,35 +124,34 @@ const AdminContacts = () => {
   };
 
   return (
-    <div className="min-h-screen py-8" style={{ background: 'linear-gradient(135deg, #1B3A6B 0%, #0F2440 100%)' }}>
+    <div className="min-h-screen py-8" style={{ backgroundColor: '#F0F4F8' }}>
       <div className="max-w-6xl mx-auto px-4">
 
         {/* Navigation between Admin Pages */}
         <div className="flex items-center justify-center mb-6 gap-3 flex-wrap">
-          <div className="bg-white/10 p-1 rounded-xl flex flex-wrap sm:flex-nowrap justify-center gap-1 border border-white/20 max-w-full">
+          <div className="bg-white p-1 rounded-xl flex flex-wrap sm:flex-nowrap justify-center gap-1 border border-slate-200 shadow-sm max-w-full">
             <button 
               onClick={() => navigate('/admin/cases')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-blue-200 hover:bg-white/10 transition-all"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 hover:text-[#1B3A6B] transition-all"
             >
               Cases / Reports
             </button>
             <button 
               onClick={() => navigate('/admin/ratings')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-blue-200 hover:bg-white/10 transition-all"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 hover:text-[#1B3A6B] transition-all"
             >
               Feedback / Ratings
             </button>
             <button 
               onClick={() => navigate('/admin/contacts')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-blue-900 shadow"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm bg-[#1B3A6B] text-white shadow-sm"
             >
               Contact Messages
             </button>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:bg-red-500/20"
-            style={{ background: 'rgba(239,68,68,0.15)', color: '#FCA5A5', border: '1px solid rgba(239,68,68,0.3)' }}
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-red-50 text-red-600 border border-red-200 hover:bg-red-100"
             aria-label="Logout"
           >
             <ArrowRightOnRectangleIcon style={{ width: '1rem', height: '1rem' }} aria-hidden="true" />
@@ -162,10 +161,10 @@ const AdminContacts = () => {
 
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-merriweather font-bold text-white mb-2">
+          <h1 className="text-3xl md:text-4xl font-merriweather font-bold mb-2" style={{ color: '#1B3A6B' }}>
             Admin — Contact Messages
           </h1>
-          <p className="text-blue-200 text-sm">Review incoming queries, issue reports, and emergency messages from users.</p>
+          <p className="text-slate-600 text-sm">Review incoming queries, issue reports, and emergency messages from users.</p>
         </div>
 
         {/* Toast */}
@@ -178,8 +177,7 @@ const AdminContacts = () => {
 
         {/* Error */}
         {error && (
-          <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl text-red-300 text-sm text-center"
-            style={{ background: 'rgba(192,57,43,0.15)', border: '1px solid rgba(192,57,43,0.3)' }}>
+          <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center">
             {error}
           </div>
         )}
@@ -187,14 +185,13 @@ const AdminContacts = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
           {[
-            { label: 'Total Messages', value: stats.total,     color: '#3B82F6' },
-            { label: 'Emergency',      value: stats.emergency, color: '#EF4444' },
-            { label: 'Issue Reports',  value: stats.reports,   color: '#F59E0B' },
+            { label: 'Total Messages', value: stats.total,     color: '#2E7D9C' },
+            { label: 'Emergency',      value: stats.emergency, color: '#C0392B' },
+            { label: 'Issue Reports',  value: stats.reports,   color: '#D97706' },
           ].map(s => (
-            <div key={s.label} className="rounded-2xl p-5 text-center"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+            <div key={s.label} className="bg-white border border-slate-200/80 shadow-sm rounded-2xl p-5 text-center">
               <div className="text-3xl font-bold mb-1" style={{ color: s.color }}>{s.value}</div>
-              <div className="text-xs text-blue-200">{s.label}</div>
+              <div className="text-xs font-medium text-slate-500">{s.label}</div>
             </div>
           ))}
         </div>
@@ -203,18 +200,17 @@ const AdminContacts = () => {
         <div className="flex gap-2 mb-6 flex-wrap">
           {FILTERS.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)}
-              className="px-4 py-2 rounded-full text-sm font-semibold transition-all"
+              className="px-4 py-2 rounded-full text-sm font-semibold transition-all shadow-sm"
               style={{
-                background: filter === f.key ? '#fff' : 'rgba(255,255,255,0.1)',
-                color:      filter === f.key ? '#1B3A6B' : '#BEE3F8',
-                border:     '1px solid rgba(255,255,255,0.2)',
+                background: filter === f.key ? '#1B3A6B' : '#FFFFFF',
+                color:      filter === f.key ? '#FFFFFF' : '#4A5568',
+                border:     filter === f.key ? '1px solid #1B3A6B' : '1px solid #CBD5E1',
               }}>
               {f.label}
             </button>
           ))}
           <button onClick={fetchMessages}
-            className="ml-auto px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1.5 transition-all hover:bg-white/20"
-            style={{ background: 'rgba(255,255,255,0.1)', color: '#BEE3F8', border: '1px solid rgba(255,255,255,0.2)' }}>
+            className="ml-auto px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1.5 transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
             <ArrowPathIcon style={{ width: '0.9rem', height: '0.9rem' }} aria-hidden="true" />
             Refresh
           </button>
@@ -223,15 +219,14 @@ const AdminContacts = () => {
         {/* List */}
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-10 h-10 border-4 border-blue-300/30 border-t-blue-300 rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-blue-200 text-sm">Loading messages...</p>
+            <div className="w-10 h-10 border-4 border-slate-200 border-t-[#1B3A6B] rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-slate-600 text-sm font-medium">Loading messages...</p>
           </div>
         ) : messages.length === 0 ? (
           <div className="text-center py-16">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full"
-              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#93C5FD' }} aria-hidden="true" />
-              <span className="text-blue-200 text-sm">No messages found for category: {filter}</span>
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-200 shadow-sm">
+              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#2E7D9C' }} aria-hidden="true" />
+              <span className="text-slate-600 text-sm">No messages found for category: {filter}</span>
             </div>
           </div>
         ) : (
@@ -239,37 +234,37 @@ const AdminContacts = () => {
             {messages.map(m => {
               const badge = getCategoryBadge(m.category);
               return (
-                <div key={m.id} className="rounded-2xl p-6 transition-all hover:scale-[1.005]"
-                  style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+                <div key={m.id} className="bg-white border border-slate-200/80 shadow-sm hover:shadow-md rounded-2xl p-6 transition-all">
                   <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                     
                     {/* Message Details */}
                     <div className="flex-1 min-w-0 break-words overflow-hidden">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h3 className="font-bold text-white text-lg truncate max-w-full">{m.name}</h3>
+                        <h3 className="font-bold text-lg truncate max-w-full" style={{ color: '#1B3A6B' }}>{m.name}</h3>
                         <span className="text-xs px-2.5 py-0.5 rounded-full font-bold tracking-wider shrink-0"
                           style={{ background: badge.bg, color: badge.text }}>
                           {badge.label}
                         </span>
-                        <span className="text-xs text-blue-300 ml-auto flex items-center gap-1 shrink-0">
+                        <span className="text-xs text-slate-500 ml-auto flex items-center gap-1 shrink-0">
                           <ClockIcon style={{ width: '0.8rem', height: '0.8rem' }} />
                           {formatDate(m.created_at)}
                         </span>
                       </div>
 
                       {/* Contact specific links */}
-                      <div className="flex flex-wrap gap-3 text-xs font-medium mb-3 pt-1 border-t border-white/5 overflow-hidden" style={{ color: '#93C5FD' }}>
-                        <a href={`mailto:${m.email}`} className="flex items-center gap-1 hover:underline text-blue-200 truncate max-w-full">
+                      <div className="flex flex-wrap gap-3 text-xs font-medium mb-3 pt-2 border-t border-slate-100 overflow-hidden text-slate-600">
+                        <a href={`mailto:${m.email}`} className="flex items-center gap-1 hover:underline text-[#2E7D9C] truncate max-w-full">
                           <EnvelopeIcon style={{ width: '0.85rem', height: '0.85rem', flexShrink: 0 }} />
                           <span className="truncate">{m.email}</span>
                         </a>
-                        <a href={`tel:${m.mobile}`} className="flex items-center gap-1 hover:underline text-green-300 truncate max-w-full">
+                        <a href={`tel:${m.mobile}`} className="flex items-center gap-1 hover:underline text-emerald-700 truncate max-w-full">
                           <PhoneIcon style={{ width: '0.85rem', height: '0.85rem', flexShrink: 0 }} />
                           <span className="truncate">{m.mobile}</span>
                         </a>
                       </div>
 
-                      <blockquote className="text-blue-50 text-sm leading-relaxed italic border-l-2 pl-3 bg-white/5 p-3 rounded-r-lg break-words">
+                      <blockquote className="text-slate-700 text-sm leading-relaxed italic border-l-2 pl-3 bg-slate-50 p-3 rounded-r-lg break-words"
+                        style={{ borderColor: '#2E7D9C' }}>
                         "{m.message}"
                       </blockquote>
                     </div>

@@ -297,35 +297,34 @@ const AdminCases = () => {
   ];
 
   return (
-    <div className="min-h-screen py-8" style={{ background: 'linear-gradient(135deg, #2A1B6B 0%, #100F40 100%)' }}>
+    <div className="min-h-screen py-8" style={{ backgroundColor: '#F0F4F8' }}>
       <div className="max-w-6xl mx-auto px-4">
 
         {/* Navigation between Admin Pages */}
         <div className="flex items-center justify-center mb-6 gap-3 flex-wrap">
-          <div className="bg-white/10 p-1 rounded-xl flex flex-wrap sm:flex-nowrap justify-center gap-1 border border-white/20 max-w-full">
+          <div className="bg-white p-1 rounded-xl flex flex-wrap sm:flex-nowrap justify-center gap-1 border border-slate-200 shadow-sm max-w-full">
             <button 
               onClick={() => navigate('/admin/cases')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm bg-white text-indigo-900 shadow"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm bg-[#1B3A6B] text-white shadow-sm"
             >
               Cases / Reports
             </button>
             <button 
               onClick={() => navigate('/admin/ratings')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-indigo-200 hover:bg-white/10 transition-all"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 hover:text-[#1B3A6B] transition-all"
             >
               Feedback / Ratings
             </button>
             <button 
               onClick={() => navigate('/admin/contacts')}
-              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-indigo-200 hover:bg-white/10 transition-all"
+              className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-slate-100 hover:text-[#1B3A6B] transition-all"
             >
               Contact Messages
             </button>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:bg-red-500/20"
-            style={{ background: 'rgba(239,68,68,0.15)', color: '#FCA5A5', border: '1px solid rgba(239,68,68,0.3)' }}
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-red-50 text-red-600 border border-red-200 hover:bg-red-100"
             aria-label="Logout"
           >
             <ArrowRightOnRectangleIcon style={{ width: '1rem', height: '1rem' }} aria-hidden="true" />
@@ -335,24 +334,23 @@ const AdminCases = () => {
 
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-merriweather font-bold text-white mb-2">
+          <h1 className="text-3xl md:text-4xl font-merriweather font-bold mb-2" style={{ color: '#1B3A6B' }}>
             Admin — Cases Management
           </h1>
-          <p className="text-indigo-200 text-sm">Review, investigate, and resolve reported missing cases.</p>
+          <p className="text-slate-600 text-sm">Review, investigate, and resolve reported missing cases.</p>
         </div>
 
         {/* Toast */}
         {toast && (
           <div className="fixed top-4 right-4 z-50 px-5 py-3 rounded-xl text-white font-semibold shadow-2xl animate-fade-in"
-            style={{ background: '#2A1B6B', border: '1px solid rgba(255,255,255,0.2)' }}>
+            style={{ background: '#1B3A6B', border: '1px solid rgba(255,255,255,0.2)' }}>
             {toast}
           </div>
         )}
 
         {/* Error */}
         {error && (
-          <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl text-red-300 text-sm text-center"
-            style={{ background: 'rgba(192,57,43,0.15)', border: '1px solid rgba(192,57,43,0.3)' }}>
+          <div className="max-w-2xl mx-auto mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm text-center">
             {error}
           </div>
         )}
@@ -360,26 +358,25 @@ const AdminCases = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
           {[
-            { label: 'Unidentified',         value: stats.pending, color: '#F59E0B' },
-            { label: 'Investigating',   value: stats.investigating,    color: '#3B82F6' },
-            { label: 'Identified',        value: stats.resolved,     color: '#27AE60' },
+            { label: 'Unidentified',         value: stats.pending, color: '#D97706' },
+            { label: 'Investigating',   value: stats.investigating,    color: '#2E7D9C' },
+            { label: 'Identified',        value: stats.resolved,     color: '#059669' },
           ].map(s => (
-            <div key={s.label} className="rounded-2xl p-5 text-center"
-              style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+            <div key={s.label} className="bg-white border border-slate-200/80 shadow-sm rounded-2xl p-5 text-center">
               <div className="text-3xl font-bold mb-1" style={{ color: s.color }}>{s.value}</div>
-              <div className="text-xs text-indigo-200">{s.label}</div>
+              <div className="text-xs font-medium text-slate-500">{s.label}</div>
             </div>
           ))}
         </div>
 
         {/* Advanced Filters */}
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mb-6 backdrop-blur-md">
+        <div className="bg-white border border-slate-200/80 shadow-sm rounded-2xl p-5 mb-6">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">Advanced Search & Filters</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider" style={{ color: '#1B3A6B' }}>Advanced Search & Filters</h3>
             {hasActiveFilters && (
               <button 
                 onClick={handleResetFilters}
-                className="text-xs font-bold text-indigo-300 hover:text-white transition-colors flex items-center gap-1"
+                className="text-xs font-bold text-[#2E7D9C] hover:text-[#1B3A6B] transition-colors flex items-center gap-1"
               >
                 Clear All Filters
               </button>
@@ -389,35 +386,35 @@ const AdminCases = () => {
             
             {/* Search Input */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-indigo-200">Search</label>
+              <label className="block text-xs font-semibold" style={{ color: '#1B3A6B' }}>Search</label>
               <input
                 type="text"
                 placeholder="Search by Case ID, Contact, Description..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white/20 transition-all"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D9C]/30 focus:border-[#2E7D9C] focus:bg-white transition-all"
               />
             </div>
 
             {/* Location Filter */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-indigo-200">Location</label>
+              <label className="block text-xs font-semibold" style={{ color: '#1B3A6B' }}>Location</label>
               <input
                 type="text"
                 placeholder="Filter by city, state, landmark..."
                 value={locationSearch}
                 onChange={(e) => setLocationSearch(e.target.value)}
-                className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-indigo-300/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-white/20 transition-all"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D9C]/30 focus:border-[#2E7D9C] focus:bg-white transition-all"
               />
             </div>
 
             {/* Date Range Selector */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-indigo-200">Date Range</label>
+              <label className="block text-xs font-semibold" style={{ color: '#1B3A6B' }}>Date Range</label>
               <select
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
-                className="w-full bg-indigo-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:bg-indigo-800 transition-all"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2E7D9C]/30 focus:border-[#2E7D9C] focus:bg-white transition-all"
               >
                 <option value="all">All Time</option>
                 <option value="24h">Last 24 Hours</option>
@@ -431,23 +428,23 @@ const AdminCases = () => {
 
           {/* Custom Date Range Inputs */}
           {dateRange === 'custom' && (
-            <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-white/5 animate-fade-in">
+            <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-slate-200 animate-fade-in">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-indigo-200">From Date</label>
+                <label className="block text-xs font-semibold" style={{ color: '#1B3A6B' }}>From Date</label>
                 <input
                   type="date"
                   value={customStartDate}
                   onChange={(e) => setCustomStartDate(e.target.value)}
-                  className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2E7D9C]/30 focus:border-[#2E7D9C] focus:bg-white"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-indigo-200">To Date</label>
+                <label className="block text-xs font-semibold" style={{ color: '#1B3A6B' }}>To Date</label>
                 <input
                   type="date"
                   value={customEndDate}
                   onChange={(e) => setCustomEndDate(e.target.value)}
-                  className="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2E7D9C]/30 focus:border-[#2E7D9C] focus:bg-white"
                 />
               </div>
             </div>
@@ -458,18 +455,17 @@ const AdminCases = () => {
         <div className="flex gap-2 mb-6 flex-wrap">
           {FILTERS.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)}
-              className="px-4 py-2 rounded-full text-sm font-semibold transition-all"
+              className="px-4 py-2 rounded-full text-sm font-semibold transition-all shadow-sm"
               style={{
-                background: filter === f.key ? '#fff' : 'rgba(255,255,255,0.1)',
-                color:      filter === f.key ? '#2A1B6B' : '#C7D2FE',
-                border:     '1px solid rgba(255,255,255,0.2)',
+                background: filter === f.key ? '#1B3A6B' : '#FFFFFF',
+                color:      filter === f.key ? '#FFFFFF' : '#4A5568',
+                border:     filter === f.key ? '1px solid #1B3A6B' : '1px solid #CBD5E1',
               }}>
               {f.label}
             </button>
           ))}
           <button onClick={fetchCases}
-            className="ml-auto px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1.5 transition-all hover:bg-white/20"
-            style={{ background: 'rgba(255,255,255,0.1)', color: '#C7D2FE', border: '1px solid rgba(255,255,255,0.2)' }}>
+            className="ml-auto px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-1.5 transition-all bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 shadow-sm">
             <ArrowPathIcon style={{ width: '0.9rem', height: '0.9rem' }} aria-hidden="true" />
             Refresh
           </button>
@@ -478,37 +474,34 @@ const AdminCases = () => {
         {/* List */}
         {loading ? (
           <div className="text-center py-16">
-            <div className="w-10 h-10 border-4 border-indigo-300/30 border-t-indigo-300 rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-indigo-200 text-sm">Loading cases...</p>
+            <div className="w-10 h-10 border-4 border-slate-200 border-t-[#1B3A6B] rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-slate-600 text-sm font-medium">Loading cases...</p>
           </div>
         ) : cases.length === 0 ? (
           <div className="text-center py-16">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full"
-              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#A5B4FC' }} aria-hidden="true" />
-              <span className="text-indigo-200 text-sm">No {filter} cases found</span>
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-200 shadow-sm">
+              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#2E7D9C' }} aria-hidden="true" />
+              <span className="text-slate-600 text-sm">No {filter} cases found</span>
             </div>
           </div>
         ) : getFilteredCases().length === 0 ? (
           <div className="text-center py-16">
-            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full"
-              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#A5B4FC' }} aria-hidden="true" />
-              <span className="text-indigo-200 text-sm">No matching cases found for the selected filters</span>
+            <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-slate-200 shadow-sm">
+              <ClockIcon style={{ width: '1rem', height: '1rem', color: '#2E7D9C' }} aria-hidden="true" />
+              <span className="text-slate-600 text-sm">No matching cases found for the selected filters</span>
             </div>
           </div>
         ) : (
           <div className="space-y-4">
             {getFilteredCases().map(c => (
-              <div key={c.id} className="rounded-2xl p-6 transition-all hover:scale-[1.005]"
-                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
+              <div key={c.id} className="bg-white border border-slate-200/80 shadow-sm hover:shadow-md rounded-2xl p-6 transition-all">
                 <div className="flex flex-col lg:flex-row lg:items-center gap-6">
                   {/* Case Image */}
                   <div className="w-full lg:w-32 h-32 flex-shrink-0 relative group">
                     {c.photo_url ? (
                       <div 
                         onClick={() => setSelectedImage(c.photo_url)}
-                        className="w-full h-full relative cursor-pointer overflow-hidden rounded-xl border border-white/10 block"
+                        className="w-full h-full relative cursor-pointer overflow-hidden rounded-xl border border-slate-200 block"
                         title="Click to view fullscreen preview"
                       >
                         <img 
@@ -525,9 +518,9 @@ const AdminCases = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="w-full h-full bg-white/5 rounded-xl flex flex-col items-center justify-center border border-white/10 p-2 text-center">
-                        <UserIcon className="w-8 h-8 text-indigo-300/40 mb-1" />
-                        <span className="text-[10px] font-bold text-indigo-300 tracking-wider uppercase block">No Image Provided</span>
+                      <div className="w-full h-full bg-slate-50 rounded-xl flex flex-col items-center justify-center border border-slate-200 p-2 text-center">
+                        <UserIcon className="w-8 h-8 text-slate-400 mb-1" />
+                        <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase block">No Image Provided</span>
                       </div>
                     )}
                   </div>
@@ -535,7 +528,7 @@ const AdminCases = () => {
                   {/* Info */}
                   <div className="flex-1 min-w-0 break-words overflow-hidden">
                     <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <h3 className="font-mono text-white text-lg font-bold truncate max-w-full">{c.case_id}</h3>
+                      <h3 className="font-mono text-lg font-bold truncate max-w-full" style={{ color: '#1B3A6B' }}>{c.case_id}</h3>
                       <span className="text-xs px-2.5 py-0.5 rounded-full font-bold tracking-wide shrink-0"
                         style={{
                           background: c.status === 'identified' ? '#D1FAE5' : c.status === 'rejected' ? '#FEE2E2' : c.status === 'investigating' ? '#DBEAFE' : '#FEF3C7',
@@ -559,24 +552,24 @@ const AdminCases = () => {
                       )}
                     </div>
 
-                    <blockquote className="text-indigo-100 text-sm leading-relaxed mb-3 italic border-l-2 pl-3 break-words"
-                      style={{ borderColor: '#6366F1' }}>
+                    <blockquote className="text-slate-700 text-sm leading-relaxed mb-3 italic border-l-2 pl-3 bg-slate-50 p-3 rounded-r-lg break-words"
+                      style={{ borderColor: '#2E7D9C' }}>
                       "{c.description}"
                     </blockquote>
 
-                    <div className="flex flex-wrap gap-3 text-xs mt-4 overflow-hidden" style={{ color: '#A5B4FC' }}>
+                    <div className="flex flex-wrap gap-3 text-xs mt-4 overflow-hidden text-slate-600">
                       {c.location && (
-                        <span className="flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded truncate max-w-full">
-                          <MapPinIcon style={{ width: '0.8rem', height: '0.8rem', flexShrink: 0 }} aria-hidden="true" />
+                        <span className="flex items-center gap-1 bg-slate-100 border border-slate-200/70 px-2.5 py-1 rounded truncate max-w-full">
+                          <MapPinIcon style={{ width: '0.8rem', height: '0.8rem', flexShrink: 0, color: '#2E7D9C' }} aria-hidden="true" />
                           <span className="truncate">{c.location}</span>
                         </span>
                       )}
-                      <span className="flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded shrink-0">
-                        <CalendarIcon style={{ width: '0.8rem', height: '0.8rem', flexShrink: 0 }} aria-hidden="true" />
+                      <span className="flex items-center gap-1 bg-slate-100 border border-slate-200/70 px-2.5 py-1 rounded shrink-0">
+                        <CalendarIcon style={{ width: '0.8rem', height: '0.8rem', flexShrink: 0, color: '#2E7D9C' }} aria-hidden="true" />
                         Logged: {formatDate(c.created_at)}
                       </span>
                       {c.contact_info && (
-                        <span className="flex items-center gap-1 bg-white/5 px-2.5 py-1 rounded text-green-300 truncate max-w-full">
+                        <span className="flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded text-emerald-700 font-medium truncate max-w-full">
                           <ChatBubbleOvalLeftEllipsisIcon style={{ width: '0.8rem', height: '0.8rem', flexShrink: 0 }} aria-hidden="true" />
                           <span className="truncate">{c.contact_info}</span>
                         </span>
