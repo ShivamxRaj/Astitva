@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { PhoneIcon, ShieldCheckIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
+import { ShieldCheckIcon } from '@heroicons/react/24/outline';
 import Modal from './Modal';
 import CookiePolicy from '../pages/CookiePolicy';
 import TermsOfService from '../pages/Guidelines';
 import { PrivacyPolicy } from '../pages/About';
-
-const HELPLINE     = '+91 62994 46452';
-const WHATSAPP_URL = 'https://wa.me/916299446452?text=Hello%20Avaykta%2C%20I%20need%20assistance.';
 
 const Footer = () => {
   const location = useLocation();
@@ -41,31 +38,6 @@ const Footer = () => {
       style={{ background: '#1B3A6B', color: '#E2E8F0', fontFamily: "'Inter', 'Poppins', sans-serif" }}
       aria-label="Site footer"
     >
-      {/* ── Emergency Banner ── */}
-      <div style={{ background: '#C0392B', padding: '0.75rem 1rem' }}>
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
-          <PhoneIcon style={{ width: '1.1rem', height: '1.1rem', color: '#FFFFFF', flexShrink: 0 }} aria-hidden="true" />
-          <span className="font-bold text-white text-sm">
-            24/7 Emergency Helpline:&nbsp;
-            <a href={`tel:${HELPLINE}`} className="underline underline-offset-2 hover:text-red-100 transition-colors" aria-label={`Call ${HELPLINE}`} title="Call Avaykta 24/7 Emergency Helpline">
-              {HELPLINE}
-            </a>
-          </span>
-          <span className="hidden sm:inline text-red-200">|</span>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-bold text-white text-sm hover:text-red-100 transition-colors"
-            aria-label="Chat on WhatsApp"
-            title="Chat with Avaykta support on WhatsApp"
-          >
-            <ChatBubbleLeftRightIcon style={{ width: '1rem', height: '1rem' }} aria-hidden="true" />
-            WhatsApp Support
-          </a>
-        </div>
-      </div>
-
       {/* ── Main Footer Content ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
