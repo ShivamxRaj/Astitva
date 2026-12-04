@@ -272,9 +272,16 @@ const lookupCase = async (rawInput) => {
 /* ═══════════════════════════════════════
    AvayktaBot Component
    ═══════════════════════════════════════ */
+const createInitialGreeting = () => ({
+  from: 'bot',
+  text: RESPONSES.greeting.text,
+  chips: RESPONSES.greeting.chips,
+  time: new Date(),
+});
+
 const AvayktaBot = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => [createInitialGreeting()]);
   const [input, setInput] = useState('');
   const [hasOpened, setHasOpened] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
@@ -291,38 +298,12 @@ const AvayktaBot = () => {
     return SESSION_ID;
   };
 
-  /* Fetch current conversation from MongoDB or set default greeting */
+  /* Ensure greeting is present whenever chat opens */
   useEffect(() => {
-    if (isOpen) {
-      fetch(`${API_BASE_URL}/chat/conversation?sessionId=${getSessionId()}`)
-        .then((res) => {
-          if (!res.ok) throw new Error('API request failed');
-          return res.json();
-        })
-        .then((data) => {
-          if (data.success && data.messages && data.messages.length > 0) {
-            const loadedMessages = data.messages.map((msg) => ({
-              from: msg.sender,
-              text: msg.text,
-              time: msg.timestamp ? new Date(msg.timestamp) : new Date(),
-            }));
-            setMessages(loadedMessages);
-          } else {
-            setMessages([
-              { from: 'bot', text: RESPONSES.greeting.text, chips: RESPONSES.greeting.chips, time: new Date() },
-            ]);
-          }
-        })
-        .catch((err) => {
-          console.warn('Backend chat API offline/failed. Using in-memory storage.', err);
-          if (messages.length === 0) {
-            setMessages([
-              { from: 'bot', text: RESPONSES.greeting.text, chips: RESPONSES.greeting.chips, time: new Date() },
-            ]);
-          }
-        });
+    if (isOpen && messages.length === 0) {
+      setMessages([createInitialGreeting()]);
     }
-  }, [isOpen]);
+  }, [isOpen, messages.length]);
 
   /* Global event listener to open chat */
   useEffect(() => {
@@ -357,8 +338,10 @@ const AvayktaBot = () => {
     ]);
   };
 
-  // Translate helper using backend endpoint
+  // Translate helper using backend endpoint (with fast 2.5s timeout so it never hangs)
   const translateText = async (textOrArray, toLanguage) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 2500);
     try {
       const res = await fetch(`${API_BASE_URL}/chat/translate`, {
         method: 'POST',
@@ -366,8 +349,10 @@ const AvayktaBot = () => {
         body: JSON.stringify({
           text: textOrArray,
           to: toLanguage
-        })
+        }),
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
       if (!res.ok) throw new Error('API failed');
       const data = await res.json();
       if (data.success) {
@@ -378,7 +363,8 @@ const AvayktaBot = () => {
         };
       }
     } catch (e) {
-      console.error('Translation error:', e);
+      clearTimeout(timeoutId);
+      console.warn('Translation skipped/timed out:', e.message);
     }
     return {
       translations: Array.isArray(textOrArray) ? textOrArray : [textOrArray],
@@ -487,26 +473,33 @@ const AvayktaBot = () => {
         }
       }
 
-      // 1. Translate user message to English
-      const userTranslationResult = await translateText(text.trim(), 'en');
-      const englishInput = userTranslationResult.translations[0];
-      const detectedLang = userTranslationResult.detectedLanguage;
-
-      // 2. Match intent in English
-      const matchedResponse = matchIntent(englishInput);
-      
+      // 1. Try instant local intent matching first (handles English & Hinglish immediately)
+      const trimmedInput = text.trim();
+      let matchedResponse = matchIntent(trimmedInput);
       let finalBotText = matchedResponse.text;
       let finalChips = matchedResponse.chips;
 
-      // 3. If user's language is not English, translate bot's response back
-      if (detectedLang && detectedLang !== 'en' && !userTranslationResult.isFallback) {
-        const textsToTranslate = [matchedResponse.text, ...(matchedResponse.chips || [])];
-        const botTranslationResult = await translateText(textsToTranslate, detectedLang);
-        
-        if (botTranslationResult && !botTranslationResult.isFallback) {
-          finalBotText = botTranslationResult.translations[0];
-          if (matchedResponse.chips && matchedResponse.chips.length > 0) {
-            finalChips = botTranslationResult.translations.slice(1);
+      // 2. Only call remote translation API if input has non-ASCII script (e.g., Hindi/Punjabi)
+      const hasNonAscii = Array.from(trimmedInput).some((ch) => ch.charCodeAt(0) > 127);
+      if (hasNonAscii) {
+        const userTranslationResult = await translateText(trimmedInput, 'en');
+        const englishInput = userTranslationResult.translations[0];
+        const detectedLang = userTranslationResult.detectedLanguage;
+
+        if (!userTranslationResult.isFallback) {
+          matchedResponse = matchIntent(englishInput);
+          finalBotText = matchedResponse.text;
+          finalChips = matchedResponse.chips;
+
+          if (detectedLang && detectedLang !== 'en') {
+            const textsToTranslate = [matchedResponse.text, ...(matchedResponse.chips || [])];
+            const botTranslationResult = await translateText(textsToTranslate, detectedLang);
+            if (botTranslationResult && !botTranslationResult.isFallback) {
+              finalBotText = botTranslationResult.translations[0];
+              if (matchedResponse.chips && matchedResponse.chips.length > 0) {
+                finalChips = botTranslationResult.translations.slice(1);
+              }
+            }
           }
         }
       }
