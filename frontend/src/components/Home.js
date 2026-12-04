@@ -1,5 +1,4 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   HeartIcon,
@@ -218,27 +217,6 @@ const Home = () => {
       }>
         <Testimonials />
       </Suspense>
-
-      {/* ══════════════════════════════════════════════════
-          CALL TO ACTION — Main page light background
-      ══════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-20" style={{ backgroundColor: '#F0F4F8' }}>
-        <div className="container-responsive">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-merriweather font-bold mb-4" style={{ color: '#1B3A6B' }}>
-              Join Our Mission
-            </h2>
-            <p className="text-base sm:text-lg mb-8" style={{ color: '#4A5568' }}>
-              Together, we can bring dignity to the forgotten and make a lasting impact in our communities.
-            </p>
-            <div className="flex justify-center">
-              <Link to="/contact" className="btn-secondary" style={{ borderColor: 'rgba(27,58,107,0.25)', color: '#1B3A6B', background: '#FFFFFF' }} title="Contact Avaykta support team">
-                Contact Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
   );
