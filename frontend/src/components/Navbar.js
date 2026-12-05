@@ -94,7 +94,6 @@ const Navbar = () => {
       {/* ── Sleek Announcement / Utility Bar ── */}
       <div className="hidden sm:flex bg-slate-950 text-slate-400 py-2.5 px-4 sm:px-6 lg:px-8 text-[11px] font-semibold tracking-wider uppercase border-b border-white/5 items-center justify-between gap-2.5" role="banner">
         <div className="flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
           <span>Official Humanitarian Portal &nbsp;|&nbsp; Punjab, India &nbsp;|&nbsp; Est. 2020</span>
         </div>
         <div className="flex items-center gap-4">
